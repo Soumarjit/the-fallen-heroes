@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Fallen — A Tribute | @Soumarjit with a-Z</title>
-<meta name="claude:search" content="A cinematic animated tribute website for the heroes lost in the 2026 film Doomsday, with a Doctor Doom cover, 3D parallax poster cards that tilt and glow under the cursor, bigger cards for the major heroes including Iron Man, and a candle-lighting wall. Looks like a movie in memoriam page or fan memorial.">
+<meta name="claude:search" content="A cinematic animated tribute website for the heroes lost in the 2026 film Doomsday, with a Doctor Doom cover, 3D parallax poster cards that tilt and glow under the cursor, bigger cards for the major heroes including Iron Man, and an Avengers arcade game. Looks like a movie in memoriam page or fan memorial.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -66,14 +66,21 @@ h1 .w2 .c{background:linear-gradient(180deg,#fff 10%,var(--doom) 55%,#0b6b3a);-w
 .tag{display:inline-block;margin-top:8px;padding:4px 10px;border:1px solid #ffd24a;color:#ffd24a;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;background:rgba(0,0,0,.5)}
 .line{color:var(--mute);line-height:1.55;font-size:14px;margin:16px 6px 0;font-style:italic;transform:translateZ(30px)}
 .rip{padding:14px 6px 0;font-size:11px;color:#5f7066;letter-spacing:.14em;text-transform:uppercase}
-.candles{text-align:center;padding-bottom:20px}
-.candles .big{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(56px,10vw,120px);color:var(--doom);line-height:1}
-.light{margin-top:18px;background:transparent;border:1px solid var(--doom);color:var(--doom);padding:14px 30px;border-radius:999px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;cursor:pointer;transition:.3s}
+.gwrap{position:relative;max-width:900px;margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 70px -22px var(--doom);background:#050706}
+#g{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:18px;background:rgba(5,7,6,.84);backdrop-filter:blur(6px);overflow:auto}
+.ov h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(34px,7vw,64px);line-height:1;margin:0;letter-spacing:.04em;background:linear-gradient(180deg,#fff,var(--doom));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov p{color:var(--mute);margin:0;font-size:14px;max-width:520px;line-height:1.55}
+.ov p b{color:var(--doom)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mute);font:500 12px Inter,sans-serif;cursor:pointer;transition:.25s}
+.chip span{font-size:16px}
+.chip:hover{color:#fff;border-color:var(--a)}
+.chip.on{color:#fff;border-color:var(--a);box-shadow:0 0 18px -4px var(--a);background:rgba(255,255,255,.09)}
+.light{background:transparent;border:1px solid var(--doom);color:var(--doom);padding:14px 30px;border-radius:999px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;cursor:pointer;transition:.3s;animation:pulse 2.6s infinite}
 .light:hover{background:var(--doom);color:#021008}
-.wall{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:24px;min-height:40px;font-size:26px}
-.wall span{animation:pop .6s both,flick 2s infinite ease-in-out}
-@keyframes pop{from{transform:scale(0) translateY(20px);opacity:0}}
-@keyframes flick{50%{filter:brightness(1.4) drop-shadow(0 0 8px #ffb347)}}
+.hint{color:#5f7066;font-size:12px}
+#mute{position:absolute;top:8px;left:50%;translate:-50% 0;z-index:3;background:rgba(5,7,6,.5);border:1px solid var(--line);color:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;font-size:14px}
 footer{position:relative;z-index:1;text-align:center;padding:50px 20px 70px;color:var(--mute);font-size:14px;line-height:1.8;border-top:1px solid var(--line);margin-top:50px}
 footer b{color:var(--doom)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
@@ -96,6 +103,7 @@ footer b{color:var(--doom)}
 
 <section class="sec" id="fallen">
   <h2>The Heroes We Lost</h2>
+  <p>Hover over a hero and watch them rise out of the dark. Move your cursor to light them up.</p>
   <div class="grid major" id="major"></div>
 </section>
 
@@ -105,12 +113,19 @@ footer b{color:var(--doom)}
   <div class="grid minor" id="minor"></div>
 </section>
 
-<section class="sec candles">
-  <h2>Light a Candle</h2>
-  <p style="margin:0 auto">One flame for every childhood memory they gave you.</p>
-  <div class="big" id="count">0</div>
-  <button class="light" id="light">🕯️ Light a candle</button>
-  <div class="wall" id="wall"></div>
+<section class="sec" id="game">
+  <h2>Fight For Them</h2>
+  <p>Take the controls and defend the multiverse from Doom’s army. Collect the Infinity Stones, survive the waves, and beat your best score. Every wave is dedicated to a fallen hero.</p>
+  <div class="gwrap">
+    <canvas id="g" aria-label="Defend the Multiverse arcade game"></canvas>
+    <button id="mute" aria-label="Toggle sound">🔊</button>
+    <div class="ov" id="ov">
+      <h3 id="ovT"></h3><p id="ovS"></p>
+      <div class="picks" id="picks"></div>
+      <button class="light" id="play">Start the fight</button>
+      <small class="hint">Move: mouse · touch-drag · ← → or A D keys. Your hero fires automatically.</small>
+    </div>
+  </div>
 </section>
 
 <footer>
@@ -172,12 +187,104 @@ function build(list,root,tilt){
 }
 build(MAJOR,'major',16);build(MINOR,'minor',14);
 
-// candle wall (in-memory)
-let n=0;const wall=document.getElementById('wall'),cnt=document.getElementById('count');
-document.getElementById('light').addEventListener('click',()=>{
-  n++;cnt.textContent=n;const s=document.createElement('span');s.textContent='🕯️';s.style.animationDelay='0s,'+(Math.random()*2)+'s';
-  if(wall.children.length<120)wall.appendChild(s);
-});
+// ===== GAME: DEFEND THE MULTIVERSE =====
+(()=>{
+const MOB=innerWidth<700,W=MOB?420:900,H=MOB?640:560,dpr=Math.min(devicePixelRatio||1,2);
+const cv=document.getElementById('g'),c=cv.getContext('2d');
+cv.width=W*dpr;cv.height=H*dpr;cv.style.aspectRatio=W+'/'+H;c.setTransform(dpr,0,0,dpr,0,0);
+const ALL=[...MAJOR,...MINOR],ov=document.getElementById('ov'),picks=document.getElementById('picks'),ovT=document.getElementById('ovT'),ovS=document.getElementById('ovS'),playB=document.getElementById('play'),muteB=document.getElementById('mute');
+let pick=0,best=0,AC,mute=false,st='menu',keys={},DT=.016,vis=true;
+try{best=+localStorage.getItem('fallenBest')||0}catch(e){}
+ALL.forEach((h,i)=>{const b=document.createElement('button');b.className='chip'+(i?'':' on');b.innerHTML=`<span>${h.e}</span>${h.n}`;b.style.setProperty('--a',h.c1);
+  b.onclick=()=>{pick=i;[...picks.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')};picks.appendChild(b)});
+const GEMS=[{n:'SPACE',c:'#3aa0ff',t:'Triple shot'},{n:'MIND',c:'#ffd23a',t:'Rapid fire'},{n:'REALITY',c:'#ff3b4e',t:'Double damage'},{n:'POWER',c:'#b45cff',t:'Cosmic blast'},{n:'TIME',c:'#39ff8f',t:'Time slow'},{n:'SOUL',c:'#ff9a3a',t:'Extra life'}];
+function sfx(f,d=.08,t='square',v=.04,s=0){if(mute||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=t;o.frequency.setValueAtTime(f,n);if(s)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+s),n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(n+d)}catch(e){}}
+let P,B,F,E,G,PT,score,lives,wave,combo,comboT,shake,pw,spawn,left,banner,bt,gtxt,gt,tx,tFire,boss,inv;
+const stars=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*2+.5}));
+function reset(){P={x:W/2,y:H-64,r:20};tx=W/2;B=[];F=[];E=[];G=[];PT=[];score=0;lives=3;wave=0;combo=0;comboT=0;shake=0;pw={tri:0,rapid:0,dmg:0,slow:0};tFire=0;boss=null;inv=0;gt=0;gtxt='';bt=0;banner='';left=0;spawn=0;nextWave()}
+function nextWave(){wave++;if(wave>1)score+=100*wave;const h=ALL[(wave-1)%ALL.length],isB=wave%5===0;banner=isB?'⚠ DOOM APPROACHES ⚠':`WAVE ${wave} · FOR ${h.n.toUpperCase()} ${h.e}`;bt=2.4;spawn=1;left=isB?0:5+wave*3;F=[];if(isB)spawnBoss();else boss=null}
+function spawnFoe(){const t=wave>2&&Math.random()<.25?'tank':(wave>1&&Math.random()<.3?'zig':'drone'),hp=t==='tank'?3+Math.floor(wave/4):1;
+  F.push({t,x:40+Math.random()*(W-80),y:-30,r:t==='tank'?24:16,hp,mhp:hp,vy:(50+wave*5)*(t==='tank'?.7:1)+Math.random()*20,ph:Math.random()*6})}
+function spawnBoss(){const hp=50+wave*8;boss={t:'boss',x:W/2,y:-80,r:MOB?48:60,hp,mhp:hp,boss:true,ph:0,sh:1.2};F.push(boss)}
+function boom(x,y,n,col){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*220;PT.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.5+Math.random()*.5,col})}}
+function drop(x,y,k){G.push({x,y,k:k===undefined?Math.floor(Math.random()*6):k,r:13,ph:0})}
+function hit(f,d){f.hp-=d;f.fl=.08;sfx(f.boss?120:300,.05,'square',.03);if(f.hp<=0)kill(f)}
+function kill(f){const i=F.indexOf(f);if(i<0)return;F.splice(i,1);combo++;comboT=2;score+=(f.boss?1000:f.t==='tank'?50:20)*(1+Math.floor(combo/10));
+  boom(f.x,f.y,f.boss?70:14,'#7dff9e');shake=Math.max(shake,f.boss?18:3);sfx(f.boss?60:180,.25,'sawtooth',.06,-100);
+  if(f.boss){for(let k=0;k<3;k++)drop(f.x+(k-1)*40,f.y,[0,3,5][k]);boss=null}else if(Math.random()<.14)drop(f.x,f.y)}
+function take(g){const k=g.k;sfx(660,.15,'sine',.06,400);boom(g.x,g.y,10,GEMS[k].c);gtxt=GEMS[k].n+' STONE · '+GEMS[k].t;gt=1.8;
+  if(k===0)pw.tri=9;if(k===1)pw.rapid=9;if(k===2)pw.dmg=9;if(k===4)pw.slow=7;if(k===5)lives=Math.min(5,lives+1);
+  if(k===3){shake=14;boom(P.x,P.y,50,'#b45cff');F.slice().forEach(f=>f.boss?hit(f,15):kill(f))}}
+function hurt(){if(inv>0)return;lives--;inv=1.6;shake=16;combo=0;boom(P.x,P.y,30,'#ff3b4e');sfx(90,.4,'sawtooth',.08,-50);if(lives<=0)over()}
+function update(dt){
+  const sl=pw.slow>0?.4:1;
+  if(keys.ArrowLeft||keys.a)tx-=520*dt;if(keys.ArrowRight||keys.d)tx+=520*dt;
+  tx=Math.max(24,Math.min(W-24,tx));P.x+=(tx-P.x)*Math.min(1,dt*14);
+  for(const k in pw)pw[k]=Math.max(0,pw[k]-dt);
+  comboT-=dt;if(comboT<=0)combo=0;shake=Math.max(0,shake-dt*30);bt-=dt;gt-=dt;inv-=dt;
+  tFire-=dt;if(tFire<=0){tFire=pw.rapid>0?.09:.2;const d=pw.dmg>0?2:1,col=pw.dmg>0?'#ff5566':ALL[pick].c1;
+    (pw.tri>0?[-.2,0,.2]:[0]).forEach(a=>B.push({x:P.x,y:P.y-18,vx:Math.sin(a)*700,vy:-Math.cos(a)*700,d,col}));sfx(880,.04,'square',.012,-300)}
+  if(left>0){spawn-=dt;if(spawn<=0){spawnFoe();left--;spawn=Math.max(.25,.9-wave*.04)}}
+  B.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt});B=B.filter(b=>b.y>-20&&b.x>-20&&b.x<W+20);
+  F.slice().forEach(f=>{
+    f.fl=Math.max(0,(f.fl||0)-dt);f.ph+=dt;
+    if(f.boss){if(f.y<110)f.y+=40*dt;else{f.x=W/2+Math.sin(f.ph*.8)*(W/2-90);f.sh-=dt*sl;
+      if(f.sh<=0){f.sh=Math.max(.5,1.4-wave*.03);const n=f.hp<f.mhp/2?5:3;for(let i=0;i<n;i++){const a=Math.PI/2+(i-(n-1)/2)*.28;E.push({x:f.x,y:f.y+40,vx:Math.cos(a)*190,vy:Math.sin(a)*190,r:7})}sfx(100,.2,'sawtooth',.04,-40)}}}
+    else{f.y+=f.vy*sl*dt;if(f.t==='zig')f.x+=Math.sin(f.ph*3)*120*dt*sl}
+    for(const b of B){if(!b.dead&&Math.hypot(b.x-f.x,b.y-f.y)<f.r+4){b.dead=1;hit(f,b.d);if(!F.includes(f))return}}
+    if(!f.boss&&f.y>H-10){F.splice(F.indexOf(f),1);hurt()}
+    else if(Math.hypot(P.x-f.x,P.y-f.y)<f.r+P.r-4){if(!f.boss)kill(f);hurt()}
+  });
+  B=B.filter(b=>!b.dead);
+  E.forEach(e=>{e.x+=e.vx*sl*dt;e.y+=e.vy*sl*dt;if(Math.hypot(e.x-P.x,e.y-P.y)<e.r+P.r-5){e.dead=1;hurt()}});E=E.filter(e=>!e.dead&&e.y<H+20&&e.x>-20&&e.x<W+20);
+  G.forEach(g=>{g.y+=70*dt;g.ph+=dt;if(Math.hypot(g.x-P.x,g.y-P.y)<g.r+P.r+6){g.dead=1;take(g)}});G=G.filter(g=>!g.dead&&g.y<H+20);
+  PT.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt});PT=PT.filter(p=>p.l>0);
+  if(st==='play'&&left<=0&&!F.length)nextWave();
+}
+function poly(n,r,rot){c.beginPath();for(let i=0;i<n;i++){const a=rot+i*6.283/n;c[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}c.closePath()}
+function draw(){
+  c.save();c.clearRect(0,0,W,H);
+  if(shake)c.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#05140c');bg.addColorStop(1,'#050706');c.fillStyle=bg;c.fillRect(-20,-20,W+40,H+40);
+  stars.forEach(s=>{s.y+=s.z*(st==='play'?40:12)*DT*(pw.slow>0?.4:1);if(s.y>H){s.y=0;s.x=Math.random()*W}c.globalAlpha=.25+s.z*.25;c.fillStyle='#bfffe0';c.fillRect(s.x,s.y,s.z,s.z)});c.globalAlpha=1;
+  G.forEach(g=>{const k=GEMS[g.k];c.save();c.translate(g.x,g.y);c.shadowColor=k.c;c.shadowBlur=20;c.fillStyle=k.c;poly(6,g.r,g.ph*2);c.fill();c.shadowBlur=0;c.fillStyle='rgba(255,255,255,.55)';poly(6,g.r*.45,g.ph*2);c.fill();c.restore()});
+  F.forEach(f=>{c.save();c.translate(f.x,f.y);c.shadowColor='#39ff8f';c.shadowBlur=14;c.lineWidth=2;c.strokeStyle='#39ff8f';c.fillStyle=f.fl>0?'#fff':'#0b2a1a';
+    if(f.boss){c.beginPath();[[-1,-.7],[1,-.7],[1.15,.3],[.7,1],[-.7,1],[-1.15,.3]].forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0]*f.r,p[1]*f.r));c.closePath();c.fill();c.stroke();c.shadowBlur=0;c.fillStyle='#39ff8f';c.fillRect(-f.r*.7,-f.r*.15,f.r*.5,f.r*.14);c.fillRect(f.r*.2,-f.r*.15,f.r*.5,f.r*.14);c.fillStyle='rgba(57,255,143,.5)';for(let i=0;i<4;i++)c.fillRect(-f.r*.4,f.r*(.35+i*.14),f.r*.8,2)}
+    else if(f.t==='zig'){poly(4,f.r+3,f.ph*2);c.fill();c.stroke();c.shadowBlur=0;c.fillStyle='#39ff8f';c.fillRect(-5,-2,10,4)}
+    else{poly(6,f.r,0);c.fill();c.stroke();c.shadowBlur=0;c.fillStyle='#39ff8f';c.fillRect(-f.r*.5,-2,f.r,4);if(f.t==='tank'){c.strokeStyle='rgba(57,255,143,.6)';poly(6,f.r*.65,0);c.stroke()}}
+    c.restore()});
+  E.forEach(e=>{c.shadowColor='#39ff8f';c.shadowBlur=14;c.fillStyle='#b6ffd0';c.beginPath();c.arc(e.x,e.y,e.r,0,6.28);c.fill()});
+  B.forEach(b=>{c.shadowColor=b.col;c.shadowBlur=14;c.fillStyle=b.col;c.fillRect(b.x-2,b.y-9,4,16)});c.shadowBlur=0;
+  PT.forEach(p=>{c.globalAlpha=Math.max(0,p.l);c.fillStyle=p.col;c.fillRect(p.x,p.y,3,3)});c.globalAlpha=1;
+  if(P){const h=ALL[pick];c.save();c.translate(P.x,P.y);if(inv>0&&Math.floor(inv*12)%2)c.globalAlpha=.4;
+    c.fillStyle=h.c1;c.beginPath();c.moveTo(-8,P.r);c.lineTo(8,P.r);c.lineTo(0,P.r+14+Math.random()*8);c.fill();
+    c.shadowColor=h.c1;c.shadowBlur=22;c.strokeStyle=h.c1;c.lineWidth=3;c.fillStyle='rgba(8,12,10,.9)';c.beginPath();c.arc(0,0,P.r,0,6.28);c.fill();c.stroke();c.shadowBlur=0;
+    c.font='24px serif';c.textAlign='center';c.textBaseline='middle';c.fillText(h.e,0,2);c.restore()}
+  // HUD
+  c.textBaseline='alphabetic';c.font='600 16px Inter,sans-serif';c.fillStyle='#eef7f1';c.textAlign='left';c.fillText('SCORE '+score,14,26);c.fillStyle='#8a9a90';c.fillText('BEST '+Math.max(best,score),14,46);
+  c.textAlign='right';c.fillStyle='#ff3b4e';c.fillText('♥'.repeat(Math.max(0,lives)),W-14,26);
+  if(combo>=5){c.fillStyle='#ffd23a';c.fillText('COMBO x'+(1+Math.floor(combo/10)),W-14,46)}
+  if(boss){c.fillStyle='rgba(255,255,255,.12)';c.fillRect(W/2-140,60,280,8);c.fillStyle='#39ff8f';c.fillRect(W/2-140,60,280*Math.max(0,boss.hp/boss.mhp),8)}
+  let y=H-14;[['tri',0],['rapid',1],['dmg',2],['slow',4]].forEach(([k,gi])=>{if(pw&&pw[k]>0){c.fillStyle='rgba(255,255,255,.12)';c.fillRect(14,y-6,90,6);c.fillStyle=GEMS[gi].c;c.fillRect(14,y-6,90*pw[k]/9,6);c.textAlign='left';c.font='600 11px Inter,sans-serif';c.fillText(GEMS[gi].n,112,y);y-=16}});
+  c.textAlign='center';
+  if(bt>0){c.save();c.globalAlpha=Math.min(1,bt);c.font=`${MOB?34:56}px 'Bebas Neue',Impact,sans-serif`;c.fillStyle='#fff';c.shadowColor='#39ff8f';c.shadowBlur=20;c.fillText(banner,W/2,H*.36);c.restore()}
+  if(gt>0){c.save();c.globalAlpha=Math.min(1,gt);c.font=`600 ${MOB?14:18}px Inter,sans-serif`;c.fillStyle='#ffd23a';c.fillText(gtxt,W/2,H*.44);c.restore()}
+  c.restore()}
+function showOv(isOver){ov.style.display='flex';ovT.textContent=isOver?'THEY WOULD BE PROUD':'DEFEND THE MULTIVERSE';
+  ovS.innerHTML=isOver?`Score <b>${score}</b> · Wave <b>${wave}</b> · Best <b>${best}</b><br>Honor them. Fight one more time.`:`Doom’s drones are falling from the sky. Pick your hero, grab the Infinity Stones and hold the line.${best?'<br>Your best: <b>'+best+'</b>':''}`;
+  playB.textContent=isOver?'Play again':'Start the fight'}
+function over(){st='over';cv.style.touchAction='pan-y';if(score>best){best=score;try{localStorage.setItem('fallenBest',best)}catch(e){}}showOv(true)}
+playB.onclick=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}reset();st='play';ov.style.display='none';cv.style.touchAction='none'};
+muteB.onclick=()=>{mute=!mute;muteB.textContent=mute?'🔇':'🔊'};
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*W});
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*W});
+addEventListener('keydown',e=>{if(st==='play'&&vis&&e.key.startsWith('Arrow'))e.preventDefault();keys[e.key]=1});
+addEventListener('keyup',e=>{keys[e.key]=0});
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+reset();st='menu';showOv(false);
+let last=performance.now();
+(function loop(t){DT=Math.min(.05,(t-last)/1000);last=t;if(vis){if(st==='play')update(DT);draw()}requestAnimationFrame(loop)})(last);
+})();
 
 // drifting embers
 (()=>{
